@@ -197,12 +197,8 @@
         </fieldset>
         <label class="check"><input type="checkbox" name="adult" value="yes" required> <span>I'm 18 or older.</span></label>
         <label class="check"><input type="checkbox" name="state" value="yes" required> <span>I live in the US, but not in Washington or Nevada.</span></label>
-        <div class="field" style="margin-top:14px">
-          <label for="handle">Discord name <span class="hint">(optional, so Luke knows who you are)</span></label>
-          <input id="handle" name="handle" type="text" maxlength="60" autocomplete="off">
-        </div>
         <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn" type="submit" id="send">Count me in</button>
+        <button class="btn" type="submit" id="send" style="margin-top:14px">Count me in</button>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
       <div class="privacy">
@@ -244,7 +240,7 @@
 
     var body = new URLSearchParams({
       email: email, device: device.value, adult: "yes", state: "yes",
-      handle: form.handle.value.trim().slice(0, 60), ref: ref, website: form.website.value
+      handle: '', ref: ref, website: form.website.value
     });
     btn.disabled = true;
     btn.textContent = "Sending…";
